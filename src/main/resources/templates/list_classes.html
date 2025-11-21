@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Class List</h1>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Filters</h3>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/api/list_class}" method="get">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="tittle" class="form-label">Tittle</label>
+                            <input type="text" class="form-control" id="tittle" name="tittle" th:value="${tittle}" placeholder="Search by tittle">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-dark">Search</button>
+                        <a class="btn btn-dark" th:href="@{/api/list_class}">Clear</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <ul class="list-unstyled">
+            <div th:if="${sucesso != null}">
+                <p th:text="${sucesso}"></p>
+            </div>
+            <li class="mb-3" th:each="class : ${class}">
+                <div class="border p-3 mb-2">
+                    <strong th:text="${class.tittle}">Tittle</strong> 
+
+                    <div class="d-flex justify-content-between mt-2">
+                        <a th:href="@{'/api/class/' + ${class.id} + '/edit'}" class="btn btn-outline-dark">Edit</a>
+                        <form th:action="@{'/api/class/' + ${class.id} + '/delete'}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-dark" onclick="return confirm('Are you sure you want to delete?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <div class="d-flex justify-content-between">
+            <a class="btn btn-dark" th:href="@{/api/new_class}">New class</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
